@@ -2906,3 +2906,19 @@ describe("configuration reference", () => {
     expect(missing, "variables read but not documented").toEqual([]);
   });
 });
+
+describe("password help on /auth/config", () => {
+  it("is null unless the operator configured it", async () => {
+    const h = harness();
+    expect(await (await h.app.request("/api/auth/config")).json()).toMatchObject({ passwordHelp: null });
+  });
+
+  it("returns the operator's text as data, unchanged, for the page to show as plain text", async () => {
+    const text = 'Ask <b>ops</b> & "support" for a link.';
+    const h = harness({ passwordHelp: text });
+    const res = await h.app.request("/api/auth/config");
+    expect(res.headers.get("content-type")).toMatch(/application\/json/);
+    expect(await res.json()).toMatchObject({ passwordHelp: text });
+  });
+});
+

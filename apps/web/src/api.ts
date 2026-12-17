@@ -83,6 +83,8 @@ export interface AuthConfig {
   ephemeral: boolean;
   networks: Network[];
   defaultNetwork: Network;
+  /** The operator's "whom to ask for a reset link" text, or null when not configured. Plain text. */
+  passwordHelp: string | null;
 }
 
 export type Role = "owner" | "member";
